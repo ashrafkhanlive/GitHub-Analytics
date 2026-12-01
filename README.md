@@ -7,7 +7,7 @@
 GH-Insights turns public GitHub profile, repository, language, and activity data into an interactive report. Optional Google Gemini perspectives add context to those signals; they are clearly distinguished from measured statistics.
 
 <p align="center">
-  <a href="https://github.com/ayushcmd/gh-insights">
+  <a href="https://github.com/ashrafkhanlive/GitHub-Analytics">
     <img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub repository">
   </a>
   <img src="https://img.shields.io/badge/Frontend-Vanilla%20JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="Vanilla JavaScript">
@@ -95,8 +95,8 @@ The project has no runtime npm dependencies, so installing packages is not requi
 ### Start the app
 
 ```bash
-git clone https://github.com/ayushcmd/gh-insights.git
-cd gh-insights
+git clone https://github.com/ashrafkhanlive/GitHub-Analytics.git
+cd GitHub-Analytics
 npm run dev
 ```
 

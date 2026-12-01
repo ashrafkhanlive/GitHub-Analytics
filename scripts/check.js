@@ -420,13 +420,13 @@ try {
   assert.equal(invalidCompareResponse.statusCode, 400);
   const vercelConfig = JSON.parse(readFileSync("vercel.json", "utf8"));
   for (const group of ["github", "insights", "ai"]) {
-    assert.ok(vercelConfig.rewrites.some((rule) => rule.source === `/api/${group}/:__ghinsightsRoute` && rule.destination === `/api/${group}`), `${group} routes rewrite to their shared function`);
+    assert.ok(vercelConfig.rewrites.some((rule) => rule.source === `/api/${group}/:__ghinsightsRoute` && rule.destination === `/api/${group}?__ghinsightsRoute=:__ghinsightsRoute`), `${group} routes rewrite to their shared function with the route parameter`);
   }
   for (const routePath of API_ROUTE_HANDLERS.keys()) {
     if (routePath === "/api/health") continue;
     const [, , group, operation] = routePath.split("/");
     assert.ok(operation && functions.has(`api/${group}.js`), `${routePath} maps to a deployed group function`);
-    assert.ok(vercelConfig.rewrites.some((rule) => rule.source === `/api/${group}/:__ghinsightsRoute` && rule.destination === `/api/${group}`), `${routePath} has a matching Vercel rewrite`);
+    assert.ok(vercelConfig.rewrites.some((rule) => rule.source === `/api/${group}/:__ghinsightsRoute` && rule.destination === `/api/${group}?__ghinsightsRoute=:__ghinsightsRoute`), `${routePath} has a matching Vercel rewrite`);
   }
   assert.equal(vercelConfig.rewrites.some((rule) => rule.source === "/api/health"), false, "health remains directly routed");
   const groupedGithubError = responseStub();

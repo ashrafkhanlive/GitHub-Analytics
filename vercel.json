@@ -1,0 +1,21 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/api/github/:__ghinsightsRoute", "destination": "/api/github?__ghinsightsRoute=:__ghinsightsRoute" },
+    { "source": "/api/insights/:__ghinsightsRoute", "destination": "/api/insights?__ghinsightsRoute=:__ghinsightsRoute" },
+    { "source": "/api/ai/:__ghinsightsRoute", "destination": "/api/ai?__ghinsightsRoute=:__ghinsightsRoute" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://avatars.githubusercontent.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://github.com" }
+      ]
+    }
+  ]
+}
