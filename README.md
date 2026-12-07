@@ -1,4 +1,5 @@
-# GH-Insights
+# GitHub-Analytics
+
 
 ### GitHub personality and developer intelligence analyzer
 
